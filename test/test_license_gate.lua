@@ -75,7 +75,7 @@ end
 -- its points wait and go out once a license is back, and a connection test answering after the stop leaves Driver
 -- Status saying why.
 do
-  -- A fresh load, as its own file had: the part above left its driver's timers, the gate and the cloud client loaded.
+  -- The part above left its driver's timers, the gate and the cloud client loaded.
   KillAllTimers()
   T.unload("^lib%.", "^constants$", "^cloud%-client%-byte$")
   local cloud = require("dc_cloud")
@@ -176,7 +176,7 @@ end
 -- A DriverCentral build made before its product exists (dc_pid 0) stops itself at its load: the cloud client stays
 -- out, and the logger collects, writes and tests nothing, whatever it is configured with.
 do
-  -- A fresh load, as its own file had: the part above left its driver's timers, the gate and the cloud client loaded.
+  -- The part above left its driver's timers, the gate and the cloud client loaded.
   KillAllTimers()
   T.unload("^lib%.", "^constants$", "^cloud%-client%-byte$")
   local common = dofile((debug.getinfo(1, "S").source:match("@(.*[/\\])") or "./") .. "license_gate_common.lua")

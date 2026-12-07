@@ -223,7 +223,7 @@ end
 -- Retries through an InfluxDB outage, in the real driver on a clock of the test's own: every reading is written
 -- again on its interval, and that mustn't retry a server that can't be reached once a tick.
 do
-  -- The part above left C4:SetTimer on its own clock; this part boots on the shim's, as its own file did.
+  -- The part above left C4:SetTimer on its own clock.
   C4.SetTimer = shimSetTimer
   T.section("Retries through an outage, on the test's own clock")
   local cloud = require("dc_cloud")
@@ -340,7 +340,7 @@ end
 -- A 429 whose Retry-After asks for no wait, in the real driver on a clock of the test's own whose timers,
 -- like Director's, refuse a delay under 1 ms: the batch must still go out again.
 do
-  -- The part above left C4:SetTimer on its own clock; this part boots on the shim's, as its own file did.
+  -- The part above left C4:SetTimer on its own clock.
   C4.SetTimer = shimSetTimer
   T.section("A 429 whose Retry-After asks for no wait")
   local cloud = require("dc_cloud")
@@ -439,7 +439,7 @@ end
 -- Recovery after an InfluxDB outage, in the real driver on a clock of the test's own: once anything gets through,
 -- every measurement waiting out a retry sends at once, except one the server itself asked to wait.
 do
-  -- The part above left C4:SetTimer on its own clock; this part boots on the shim's, as its own file did.
+  -- The part above left C4:SetTimer on its own clock.
   C4.SetTimer = shimSetTimer
   T.section("Recovery after an outage, on the test's own clock")
   local cloud = require("dc_cloud")
