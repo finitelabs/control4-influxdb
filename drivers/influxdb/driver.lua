@@ -641,7 +641,7 @@ function OnDriverLateInit()
 
   --#ifdef DRIVERCENTRAL
   -- Started before anything is collected or tested, so a build without a product sends nothing.
-  drivercentral:startGate(function(licensed)
+  drivercentral:startGate(diagnostics:wrap(function(licensed)
     if licensed then
       log:info("License active; collecting and writing again")
       subEngine:restartIntervalTimers()
@@ -654,7 +654,7 @@ function OnDriverLateInit()
       subEngine:restartIntervalTimers()
       UpdateProperty("Driver Status", drivercentral.UNLICENSED_STATUS)
     end
-  end)
+  end, "LicenseGate"))
   --#endif
 
   -- Re-subscribe to all variables from persisted measurement configs
