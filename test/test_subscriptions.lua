@@ -141,7 +141,7 @@ case("the reading follows the variable again, and never writes its placeholder",
   end
 
   T.eq("it writes the value the variable holds", written(), "21")
-  director.add(600, 1131, "0")
+  director.rebuild(600, 1131, "0")
   T.eq("then keeps it while the variable reads 0 after the update", written(), "21")
   director.set(600, 1131, "22")
   T.eq("and writes the next value", written(), "22")
