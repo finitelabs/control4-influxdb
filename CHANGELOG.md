@@ -27,6 +27,8 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
   corrected.
 - Fixed the Settings tab showing old values after a setting changed elsewhere
   while one of its fields was selected.
+- Fixed readings that kept writing an old value after the driver they read from
+  updated, until this driver was restarted. They now follow the new values.
 
 <!-- #ifdef OSS -->
 

@@ -1,5 +1,5 @@
--- Tests for lib/subscriptions.lua, specifically the non-finite drop guard at
--- the enqueue chokepoint (DRV-122).
+-- Tests for lib/subscriptions.lua: the non-finite drop guard at the enqueue
+-- chokepoint (DRV-122), and a mapped variable whose driver updates.
 --
 -- Run from the driver root:
 --   make test
@@ -122,6 +122,29 @@ case("a finite numeric field is kept", function()
   local fields = calls[1] and calls[1].fields or {}
   T.check("the finite field survived", fields.watts ~= nil)
   T.eq("with its value intact", fields.watts and fields.watts.value, "42.5")
+end)
+
+T.section("a mapped variable's driver updates")
+
+case("the reading follows the variable again, and never writes its placeholder", function()
+  local director = require("variable_fake").install({
+    [600] = { name = "Hall", variables = { ["1131"] = { name = "TEMPERATURE_C", value = "21" } } },
+  })
+  local writer, calls = capturingWriter()
+  local engine = engineWith({ "temperature" }, {
+    temperature = { source = "variable", varId = "600:1131" },
+  }, writer)
+  engine:subscribeToReading("power", "main")
+  local function written()
+    engine:_enqueueReadingPoint("power", "main", 1000)
+    return calls[#calls].fields.temperature.value
+  end
+
+  T.eq("it writes the value the variable holds", written(), "21")
+  director.add(600, 1131, "0")
+  T.eq("then keeps it while the variable reads 0 after the update", written(), "21")
+  director.set(600, 1131, "22")
+  T.eq("and writes the next value", written(), "22")
 end)
 
 T.finish()
