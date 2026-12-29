@@ -8,6 +8,7 @@ local log = require("lib.logging")
 local constants = require("constants")
 local transform = require("lib.transform")
 local InfluxWriter = require("lib.influx_writer")
+local variableListeners = require("lib.variable-listeners")
 
 require("lib.utils")
 
@@ -359,7 +360,7 @@ function SubscriptionEngine:_subscribeToVariable(varIdStr, measName, readingLabe
 
   if refCount == 1 then
     -- First subscriber for this variable, register the listener
-    RegisterVariableListener(devId, varId, function(dId, vId, val)
+    variableListeners.register(devId, varId, function(dId, vId, val)
       self:_onVariableChanged(dId, vId, val)
     end)
     -- Registering delivers no value for some devices (the globals agent), and a
